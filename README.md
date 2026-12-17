@@ -11,13 +11,15 @@ An enhanced, **100% macro-free** Microsoft Excel implementation of Thaddeus Vinc
 
 ### Key Technical Improvements Over Classical Implementations
 
-| Feature | Classical Excel / Web Calculators | This Implementation |
+
+| Feature | Standard Vincenty (`1975a` Only) | This Implementation (`1975a` + `1975b`) |
 | :--- | :--- | :--- |
-| **Macros / VBA** | Often requires VBA macros (blocked by security policies) | **100% Macro-Free** (Pure Excel formulae) |
-| **Antipodal Points (`1975b`)** | Fails to converge when $\|\lambda\| > \pi$ | **Full `1975b` antipodal solver** + $\phi_2 = -\phi_1$ special case |
-| **Series Truncation Order** | Classical 3rd-order $O(f^3)$ | **Extended to 6th-order $O(f^6)$** (Helmert's expansion) |
+| **Nearly Antipodal Points** | **Fails to converge** when auxiliary longitude $\|\lambda\| > \pi$ | **Succeeds and converges** via Vincenty's `1975b` solver + $\phi_2 = -\phi_1$ closed form |
+| **Macros / VBA** | Often relies on VBA macros (blocked by security policies) | **100% Macro-Free** (Pure standard Excel formulae) |
+| **Series Expansion Order** | Classical 3rd-order truncation $O(f^3)$ | **Extended to 6th-order $O(f^6)$** (Helmert's expansion) |
 | **Iteration Depth** | Limited (often 2–20 steps) | **1,000 unrolled iteration rows** guaranteeing full convergence |
 | **Reference Verification** | Basic short-line tests | Includes all **4 antipodal benchmarks** from Vincenty (1975b, Table 1) |
+
 
 ### Reference Documentation (Wikipedia)
 The complete mathematical derivations and step-by-step iterative procedures implemented in these workbooks are documented on Wikipedia:
